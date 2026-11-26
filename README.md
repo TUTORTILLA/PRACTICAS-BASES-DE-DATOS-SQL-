@@ -10,7 +10,7 @@
 
 ---
 
-## Ejercicio 1
+# Ejercicio 1
 
 Disponemos de las siguientes tablas en nuestro modelo relacional. Se pide construir las tablas y restricciones correspondientes que den como resultado las tablas en **MySQL**.
 
@@ -27,7 +27,7 @@ Disponemos de las siguientes tablas en nuestro modelo relacional. Se pide constr
 
 ---
 
-## Ejercicio 2
+# Ejercicio 2
 
 ### 1. Tabla `perros`
 Crea una tabla `perros` que almacene la siguiente información:
@@ -81,7 +81,7 @@ Sobre la tabla `tratamiento`, realiza las siguientes modificaciones:
 
 ---
 
-## Ejercicio 3
+# Ejercicio 3
 
 Se requiere una base de datos para gestionar habitaciones, clientes, reservas y servicios de un **hotel**.
 
@@ -127,7 +127,7 @@ Se requiere una base de datos para gestionar habitaciones, clientes, reservas y 
 
 ---
 
-## Ejercicio 4
+# Ejercicio 4
 
 Se quiere crear una base de datos para administrar socios, clases, entrenadores y pagos de un **gimnasio moderno**.
 
