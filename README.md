@@ -153,4 +153,78 @@ Se quiere crear una base de datos para administrar socios, clases, entrenadores 
 3. **Tabla `clases`** *(Registra las clases grupales ofrecidas por el gimnasio)*
    * `id_clase`: Número entero autoincremental, clave primaria.
    * `nombre`: Cadena de hasta 50 caracteres, obligatoria.
-   * `id_entrenador`: Clave
+   * `id_entrenador`: Clave foránea referenciando a `entrenadores`.
+   * `día_semana`: Cadena que puede ser `"Lunes"`, `"Martes"`, …, `"Domingo"`.
+   * `hora_inicio`: Hora, obligatoria, debe estar entre `06:00` y `22:00`.
+   * `duración_minutos`: Número entero positivo, entre `30` y `120`.
+   * `aforo_máximo`: Número entero positivo (capacidad de la sala).
+   * `activa`: Booleano, por defecto verdadero.
+
+4. **Tabla `inscripciones_clases`** *(Relaciona socios con clases grupales)*
+   * `id_socio`: Clave foránea referenciando a `socios`.
+   * `id_clase`: Clave foránea referenciando a `clases`.
+   * `fecha_inscripción`: Fecha y hora, por defecto la fecha y hora actual.
+   * `asistió`: Booleano (registro de asistencia, puede ser nulo).
+
+5. **Tabla `pagos_membresía`** *(Controla los pagos mensuales de los socios)*
+   * `id_pago`: Número entero autoincremental, clave primaria.
+   * `id_socio`: Clave foránea referenciando a `socios`.
+   * `fecha_pago`: Fecha, por defecto la fecha actual.
+   * `monto`: Número decimal con dos decimales, mayor que `0`.
+   * `método_pago`: Cadena que puede ser `"efectivo"`, `"tarjeta"` o `"transferencia"`.
+   * `mes_cubierto`: Número entero positivo (`1` para Enero, `12` para Diciembre).
+   * `pagado`: Booleano, por defecto verdadero.
+
+> **Índice adicional:** Crear un índice sobre `fecha_pago` en la tabla `pagos_membresía` en orden descendente.
+
+---
+
+# Ejercicio 5
+
+Se necesita una base de datos para gestionar productos, proveedores, pedidos y ventas en una **tienda de electrónica**.
+
+1. **Tabla `productos`** *(Almacena la información de cada producto disponible)*
+   * `id_producto`: Número entero autoincremental, clave primaria.
+   * `nombre`: Cadena de hasta 100 caracteres, obligatoria.
+   * `categoría`: Cadena que puede ser `"smartphone"`, `"portátil"`, `"tablet"`, `"accesorio"` o `"componente"`.
+   * `marca`: Cadena de hasta 50 caracteres, obligatoria.
+   * `precio_venta`: Número decimal con dos decimales, mayor que `0`.
+   * `stock`: Número entero positivo, cantidad disponible en inventario.
+   * `stock_mínimo`: Número entero positivo, nivel de reabastecimiento.
+   * `activo`: Booleano, por defecto verdadero.
+
+2. **Tabla `proveedores`** *(Contiene los datos de los proveedores de productos)*
+   * `id_proveedor`: Número entero autoincremental, clave primaria.
+   * `nombre`: Cadena de hasta 100 caracteres, obligatoria.
+   * `cif`: Cadena de 9 caracteres, única y obligatoria.
+   * `teléfono`: Cadena de 9 caracteres.
+   * `email`: Cadena de hasta 100 caracteres, única.
+   * `dirección`: Cadena de hasta 200 caracteres.
+   * `fecha_alta`: Fecha, por defecto la fecha actual.
+
+3. **Tabla `pedidos_proveedor`** *(Registra los pedidos realizados a proveedores para reabastecer inventario)*
+   * `id_pedido`: Número entero autoincremental, clave primaria.
+   * `id_proveedor`: Clave foránea referenciando a `proveedores`.
+   * `fecha_pedido`: Fecha, por defecto la fecha actual.
+   * `fecha_entrega_estimada`: Fecha, obligatoria.
+   * `estado`: Cadena que puede ser `"pendiente"`, `"enviado"`, `"recibido"` o `"cancelado"`.
+   * `total_pedido`: Número decimal con dos decimales, mayor que `0`.
+
+4. **Tabla `detalle_pedido`** *(Desglosa los productos incluidos en cada pedido a proveedores)*
+   * `id_pedido`: Clave foránea referenciando a `pedidos_proveedor`.
+   * `id_producto`: Clave foránea referenciando a `productos`.
+   * `cantidad`: Número entero positivo, mayor que `0`.
+   * `precio_compra`: Número decimal con dos decimales, mayor que `0`.
+
+5. **Tabla `ventas`** *(Registra las ventas realizadas a clientes finales)*
+   * `id_venta`: Número entero autoincremental, clave primaria.
+   * `fecha_venta`: Fecha y hora, por defecto la fecha y hora actual.
+   * `id_producto`: Clave foránea referenciando a `productos`.
+   * `cantidad`: Número entero positivo, mayor que `0`.
+   * `precio_unitario`: Número decimal con dos decimales.
+   * `total_venta`: Número decimal con dos decimales.
+   * `método_pago`: Cadena que puede ser `"efectivo"`, `"tarjeta"` o `"online"`.
+
+> **Restricciones e índices adicionales:**
+> * Ningún producto puede tener un `stock` inferior a `0`.
+> * Crear un índice sobre `fecha_venta` en la tabla `ventas` en orden descendente.
