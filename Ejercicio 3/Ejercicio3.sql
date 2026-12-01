@@ -28,8 +28,10 @@ CREATE TABLE reservas(
     id_cliente INT NOT NULL,
     numero_habitacion INT NOT NULL,
     id_reserva INT AUTO_INCREMENT PRIMARY KEY,
-    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
-    FOREIGN KEY (numero_habitacion) REFERENCES habitaciones(numero_habitacion),
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (numero_habitacion) REFERENCES habitaciones(numero_habitacion)
+    ON DELETE CASCADE ON UPDATE CASCADE,
     fecha_entrada DATE NOT NULL,
     fecha_salida DATE NOT NULL,
     estado ENUM('confirmada', 'cancelada', 'finalizada'),
@@ -46,8 +48,10 @@ CREATE TABLE servicios(
 CREATE TABLE reserva_servicios(
     id_reserva INT NOT NULL,
     id_servicio INT NOT NULL,
-    FOREIGN KEY (id_reserva) REFERENCES reservas(id_reserva),
-    FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio),
+    FOREIGN KEY (id_reserva) REFERENCES reservas(id_reserva)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio)
+    ON DELETE CASCADE ON UPDATE CASCADE,
     cantidad INT UNSIGNED DEFAULT 1,
     subtotal DECIMAL(6,2) NOT NULL,   
     PRIMARY KEY(id_reserva, id_servicio) /*le pongo la clave primaria como 2 claves juntas, más abajo pongo las claves foráneas*/
