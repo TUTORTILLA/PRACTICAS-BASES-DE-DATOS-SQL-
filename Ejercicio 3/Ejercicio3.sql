@@ -21,7 +21,7 @@ CREATE TABLE habitaciones(
     capacidad INT UNSIGNED NOT NULL,
     precio_noche DECIMAL(5,2) CHECK(precio_noche > 0),
     disponible BOOLEAN DEFAULT TRUE,
-    descripcion VARCHAR(200)
+    descripcion VARCHAR(200) /* no pongo not null ya que es opcional*/
 );
 
 CREATE TABLE reservas(
@@ -49,8 +49,10 @@ CREATE TABLE reserva_servicios(
     FOREIGN KEY (id_reserva) REFERENCES reservas(id_reserva),
     FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio),
     cantidad INT UNSIGNED DEFAULT 1,
-    subtotal DECIMAL(6,2) NOT NULL
-
-    
+    subtotal DECIMAL(6,2) NOT NULL,   
+    PRIMARY KEY(id_reserva, id_servicio) /*le pongo la clave primaria como 2 claves juntas, más abajo pongo las claves foráneas*/
 )
+
+CREATE INDEX fecha_entrada
+    ON reservas(fecha_entrada ASC);
 
